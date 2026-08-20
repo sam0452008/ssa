@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ludo Game</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game {
+    text-align: center;
+}
+
+h1 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+#turn {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.board {
+    width: 600px;
+    height: 600px;
+    max-width: 95vw;
+    max-height: 95vw;
+    background: white;
+    border: 5px solid #222;
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    grid-template-rows: repeat(15, 1fr);
+    position: relative;
+}
+
+.cell {
+    border: 1px solid #bbb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* Home areas */
+.red-home {
+    grid-column: 1 / 7;
+    grid-row: 1 / 7;
+    background: #ff5252;
+}
+
+.green-home {
+    grid-column: 10 / 16;
+    grid-row: 1 / 7;
+    background: #4caf50;
+}
+
+.yellow-home {
+    grid-column: 1 / 7;
+    grid-row: 10 / 16;
+    background: #ffca28;
+}
+
+.blue-home {
+    grid-column: 10 / 16;
+    grid-row: 10 / 16;
+    background: #42a5f5;
+}
+
+/* Center */
+.center {
+    grid-column: 7 / 10;
+    grid-row: 7 / 10;
+    background: conic-gradient(
+        #4caf50 0deg 90deg,
+        #42a5f5 90deg 180deg,
+        #ffca28 180deg 270deg,
+        #ff5252 270deg 360deg
+    );
+}
+
+/* Paths */
+.path {
+    background: #fff;
+}
+
+.red-path {
+    background: #ffcccc;
+}
+
+.green-path {
+    background: #ccffcc;
+}
+
+.yellow-path {
+    background: #fff2b3;
+}
+
+.blue-path {
+    background: #cce7ff;
+}
+
+/* Tokens */
+.token {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 2px 5px #333;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.red {
+    background: #e53935;
+}
+
+.green {
+    background: #43a047;
+}
+
+.yellow {
+    background: #fbc02d;
+}
+
+.blue {
+    background: #1e88e5;
+}
+
+.dice {
+    margin-top: 15px;
+}
+
+#dice {
+    font-size: 50px;
+    background: white;
+    width: 80px;
+    height: 80px;
+    border-radius: 15px;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px #555;
+}
+
+button {
+    margin-top: 10px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    background: #222;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #444;
+}
+
+@media(max-width: 600px) {
+    .board {
+        width: 95vw;
+        height: 95vw;
+    }
+
+    .token {
+        width: 18px;
+        height: 18px;
+    }
+
+    #dice {
+        width: 65px;
+        height: 65px;
+        font-size: 40px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="game">
+
+    <h1>🎲 LUDO</h1>
+
+    <div id="turn">Red Player's Turn</div>
+
+    <div class="board">
+
+        <!-- Homes -->
+        <div class="cell red-home"></div>
+        <div class="cell green-home"></div>
+        <div class="cell yellow-home"></div>
+        <div class="cell blue-home"></div>
+
+        <!-- Center -->
+        <div class="cell center"></div>
+
+        <!-- Simple playing path -->
+        <div class="cell path red-path" style="grid-column:7;grid-row:1"></div>
+        <div class="cell path red-path" style="grid-column:7;grid-row:2"></div>
+        <div class="cell path red-path" style="grid-column:7;grid-row:3"></div>
+        <div class="cell path red-path" style="grid-column:7;grid-row:4"></div>
+        <div class="cell path red-path" style="grid-column:7;grid-row:5"></div>
+        <div class="cell path red-path" style="grid-column:7;grid-row:6"></div>
+
+        <div class="cell path green-path" style="grid-column:9;grid-row:7"></div>
+        <div class="cell path green-path" style="grid-column:10;grid-row:7"></div>
+        <div class="cell path green-path" style="grid-column:11;grid-row:7"></div>
+        <div class="cell path green-path" style="grid-column:12;grid-row:7"></div>
+        <div class="cell path green-path" style="grid-column:13;grid-row:7"></div>
+        <div class="cell path green-path" style="grid-column:14;grid-row:7"></div>
+        <div class="cell path green-path" style="grid-column:15;grid-row:7"></div>
+
+        <div class="cell path yellow-path" style="grid-column:7;grid-row:9"></div>
+        <div class="cell path yellow-path" style="grid-column:7;grid-row:10"></div>
+        <div class="cell path yellow-path" style="grid-column:7;grid-row:11"></div>
+        <div class="cell path yellow-path" style="grid-column:7;grid-row:12"></div>
+        <div class="cell path yellow-path" style="grid-column:7;grid-row:13"></div>
+        <div class="cell path yellow-path" style="grid-column:7;grid-row:14"></div>
+        <div class="cell path yellow-path" style="grid-column:7;grid-row:15"></div>
+
+        <div class="cell path blue-path" style="grid-column:9;grid-row:9"></div>
+        <div class="cell path blue-path" style="grid-column:10;grid-row:9"></div>
+        <div class="cell path blue-path" style="grid-column:11;grid-row:9"></div>
+        <div class="cell path blue-path" style="grid-column:12;grid-row:9"></div>
+        <div class="cell path blue-path" style="grid-column:13;grid-row:9"></div>
+        <div class="cell path blue-path" style="grid-column:14;grid-row:9"></div>
+        <div class="cell path blue-path" style="grid-column:15;grid-row:9"></div>
+
+        <!-- Tokens -->
+        <div class="token red"
+             style="grid-column:2;grid-row:2"
+             onclick="moveToken(this,'Red')"></div>
+
+        <div class="token red"
+             style="grid-column:5;grid-row:2"
+             onclick="moveToken(this,'Red')"></div>
+
+        <div class="token green"
+             style="grid-column:11;grid-row:2"
+             onclick="moveToken(this,'Green')"></div>
+
+        <div class="token green"
+             style="grid-column:14;grid-row:2"
+             onclick="moveToken(this,'Green')"></div>
+
+    </div>
+
+    <div class="dice">
+        <div id="dice" onclick="rollDice()">🎲</div>
+        <button onclick="newGame()">New Game</button>
+    </div>
+
+</div>
+
+<script>
+
+let currentPlayer = "Red";
+let diceValue = 0;
+
+const players = ["Red", "Green"];
+
+const diceFaces = [
+    "⚀",
+    "⚁",
+    "⚂",
+    "⚃",
+    "⚄",
+    "⚅"
+];
+
+function rollDice() {
+
+    diceValue =
+        Math.floor(Math.random() * 6) + 1;
+
+    document.getElementById("dice").textContent =
+        diceFaces[diceValue - 1];
+
+    document.getElementById("turn").textContent =
+        currentPlayer +
+        " rolled " +
+        diceValue +
+        " — click your token!";
+}
+
+
+function moveToken(token, color) {
+
+    if (color !== currentPlayer) {
+        alert("It's " + currentPlayer + " player's turn!");
+        return;
+    }
+
+    if (diceValue === 0) {
+        alert("Roll the dice first!");
+        return;
+    }
+
+    /*
+       Simple movement demonstration.
+       A full Ludo board requires a larger
+       path-management system.
+    */
+
+    let row = parseInt(
+        token.style.gridRow
+    );
+
+    let column = parseInt(
+        token.style.gridColumn
+    );
+
+    if (color === "Red") {
+
+        column += diceValue;
+
+        if (column > 15) {
+            column = 7;
+            row = 7;
+        }
+
+    } else {
+
+        column -= diceValue;
+
+        if (column < 1) {
+            column = 9;
+            row = 7;
+        }
+    }
+
+    token.style.gridColumn = column;
+    token.style.gridRow = row;
+
+    // Switch player
+    currentPlayer =
+        currentPlayer === "Red"
+        ? "Green"
+        : "Red";
+
+    diceValue = 0;
+
+    document.getElementById("dice").textContent =
+        "🎲";
+
+    document.getElementById("turn").textContent =
+        currentPlayer + " Player's Turn";
+}
+
+
+function newGame() {
+
+    location.reload();
+
+}
+
+</script>
+
+</body>
+</html>
